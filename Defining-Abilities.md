@@ -16,7 +16,7 @@ class Ability
 end
 ```
 
-The current user model is passed into the initialize method, so the permissions can be modified based on any user attributes. CanCanCan makes no assumption about how roles are handled in your application. See [[Role Based Authorization]] for an example.
+The `current_user` model is passed into the initialize method, so the permissions can be modified based on any user attributes. CanCanCan makes no assumption about how roles are handled in your application. See [[Role Based Authorization]] for an example.
 
 ## The `can` Method
 
@@ -50,18 +50,17 @@ can :manage, User
 can :invite, User
 ```
 
-and if you take a test of last `:invite` rule you always get `true`. Why? That's because `:manage` represents ANY action on object and `:manage` is not just `:create`, `:read`, `:update`, `:destroy` on object.
+you can get rid of the second line and the `:invite` permissions, because because `:manage` represents **any** action on object and `:manage` is not just `:create`, `:read`, `:update`, `:destroy` on object.
 
 If you want only CRUD actions on object, you should create custom action that called `:crud` for example, and use it instead of `:manage`:
 
 ```ruby
 def initialize(user)
-  user ||= User.new
-
   alias_action :create, :read, :update, :destroy, to: :crud
- 
-  can :crud, User
-  can :invite, User
+  if user.present?
+    can :crud, User
+    can :invite, User
+  end
 end
 ```
 
@@ -86,7 +85,7 @@ The above will issue a query that performs an `INNER JOIN` to query conditions o
 ```ruby 
 class Photo
   has_and_belongs_to_many :groups
-  scope :unowned, includes(:groups).where(groups: { id: nil })
+  scope :unowned, includes(:groups).where(groups: { id: nil }).references(:groups)
 end
 
 class Group
@@ -94,8 +93,7 @@ class Group
 end
 
 class Ability
-  def initialize(user)
-    user ||= User.new # guest user (not logged in)
+  def initialize(user)    
     can :read, Photo, Photo.unowned do |photo|
       photo.groups.empty?
     end
