@@ -1,6 +1,6 @@
 Here is the *single best practice* for defining `Ability` in real-world applications more complicated than your standard CRUD.
 
-## TL;DR: Use hash conditions!
+## Use hash conditions as much as possible
 
 Here's why:
 
@@ -19,7 +19,7 @@ Here's why:
   The checking code cannot be determined for :read #<Article ..>.
   ```
 
-  The fix is:
+  A better way to define the same is:
 
   ```ruby
   can :read, Article, is_published: true
@@ -33,11 +33,10 @@ Here's why:
 
   Even though `ActiveRecord` treats chained scopes as SQL `AND`s, CanCanCan treats hash conditions for a given model/action pair as SQL `OR`s.
 
-  So if, in addition to the `is_published` condition above, Ability elsewhere allows authors to see their drafts:
+  So if, in addition to the `is_published` condition above, it allows authors to see their drafts:
 
   ```ruby
-    can :read, Article, author_id: @user.id,
-                        is_published: [false, nil]                      
+    can :read, Article, author_id: @user.id, is_published: [false, nil]                      
   ```
 
   Then an authorization request that fires both would generate this SQL:
