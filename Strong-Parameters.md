@@ -1,6 +1,7 @@
-As of version 1.7.0, CanCanCan now supports Strong Parameters and Rails 4 without controller workarounds. When using strong_parameters or Rails 4+, you have to sanitize inputs before saving the record, in actions such as `:create` and `:update`.
+CanCanCan supports Strong Parameters without controller workarounds. 
+When using strong_parameters or Rails 4+, you have to sanitize inputs before saving the record, in actions such as `:create` and `:update`.
 
-By default, CanCan will try to sanitize the input on `:create` and `:update` routes by seeing if your controller will respond to the following methods (in order):
+By default, CanCanCan will try to sanitize the input on `:create` and `:update` routes by seeing if your controller will respond to the following methods (in order):
 
 ### By Action
 
