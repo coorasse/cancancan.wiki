@@ -42,6 +42,5 @@
 * [[Ability for Other Users]]
 * [[Authorization in Web Services]]
 * [[Other Authorization Solutions]]
-* [[Upgrading to 1.6]]
 
 **Can't find what you're looking for? Submit a Question on StackOverflow
