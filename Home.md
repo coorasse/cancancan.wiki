@@ -43,4 +43,4 @@
 * [[Authorization in Web Services]]
 * [[Other Authorization Solutions]]
 
-**Can't find what you're looking for? Submit a Question on StackOverflow
+**Can't find what you're looking for? [Submit a Question on StackOverflow](http://stackoverflow.com/questions/ask?tags=cancancan)
