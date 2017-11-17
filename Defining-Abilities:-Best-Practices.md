@@ -1,5 +1,3 @@
-Here is the *single best practice* for defining `Ability` in real-world applications more complicated than your standard CRUD.
-
 ## Use hash conditions as much as possible
 
 Here's why:
