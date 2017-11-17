@@ -82,7 +82,7 @@ The risk of giving wrong permissions to the wrong users is also decreased.
 
 ## Split your ability.rb file
 
-Another help, to make cancancan work more in a "pundit way" is to define a separate Ability file for each model, or controller, and then use
+Another help, to make CanCanCan work more in a "pundit way" is to define a separate Ability file for each model, or controller, and then use
 
 ```ruby
 def current_ability
@@ -91,3 +91,11 @@ end
 ```
 
 To use a specific ability file: this way you don't have to load the whole ability.rb file on each request.
+
+Abilities files can always be merged together, so if you need two of them in one Controller, you can simply:
+
+```ruby
+def current_ability
+  @current_ability ||= ReadAbility.new(current_user).merge(WriteAbility.new(current_user))
+end
+```
