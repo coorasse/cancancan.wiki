@@ -1,4 +1,4 @@
-It can be difficult to thoroughly test user permissions at the functional/integration level because there are often many branching possibilities. Since CanCan handles all permission logic in a single `Ability` class this makes it easy to have a solid set of unit test for complete coverage.
+It can be difficult to thoroughly test user permissions at the functional/integration level because there are often many branching possibilities. Since CanCanCan handles all permission logic in `Ability` classes this makes it easy to have a solid set of unit test for complete coverage.
 
 The `can?` method can be called directly on any `Ability` (like you would in the controller or view) so it is easy to test permission logic.
 
@@ -6,7 +6,7 @@ The `can?` method can be called directly on any `Ability` (like you would in the
 test "user can only destroy projects which they own" do
   user = User.create!
   ability = Ability.new(user)
-  assert ability.can?(:destroy, Project.new(:user => user))
+  assert ability.can?(:destroy, Project.new(user: user))
   assert ability.cannot?(:destroy, Project.new)
 end
 ```
@@ -19,7 +19,7 @@ If you are testing the `Ability` class through RSpec there is a `be_able_to` mat
 ```ruby
 require "cancan/matchers"
 # ...
-ability.should be_able_to(:destroy, Project.new(:user => user))
+ability.should be_able_to(:destroy, Project.new(user: user))
 ability.should_not be_able_to(:destroy, Project.new)
 ```
 
@@ -30,19 +30,17 @@ require "cancan/matchers"
 # ...
 describe "User" do
   describe "abilities" do
-    subject(:ability){ Ability.new(user) }
+    subject(:ability) { Ability.new(user) }
     let(:user){ nil }
 
     context "when is an account manager" do
       let(:user){ Factory(:accounts_manager) }
 
-      it{ should be_able_to(:manage, Account.new) }
+      it { is_expected.to be_able_to(:manage, Account.new) }
     end
   end
 end
 ```
-
-Or use this custom matcher which helps test code make more sense: https://gist.github.com/fotinakis/3a532a0929f64b4b5352
 
 ## Cucumber
 
@@ -68,13 +66,13 @@ Here the `rescue_from` block will take effect only in this scenario.
 If you want to test authorization functionality at the controller level one option is to log-in the user who has the appropriate permissions.
 
 ```ruby
-user = User.create!(:admin => true) # I recommend a factory for this
+user = User.create!(admin: true)
 session[:user_id] = user.id # log in user however you like, alternatively stub `current_user` method
 get :index
 assert_template :index # render the template since they should have access
 ```
 
-Alternatively, if you want to test the controller behavior independently from what is inside the `Ability` class, it is easy to stub out the ability with any behavior you want.
+Alternatively, if you want to test the controller behaviour independently from what is inside the `Ability` class, it is easy to stub out the ability with any behaviour you want.
 
 ```ruby
 def setup
@@ -90,7 +88,8 @@ test "render index if have read ability on project" do
 end
 ```
 
-If you have very complex permissions it can lead to many branching possibilities. If these are all tested in the controller layer then it can lead to slow and bloated tests. Instead I recommend keeping controller authorization tests light and testing the authorization functionality more thoroughly in the Ability model through unit tests as shown at the top.
+If you have very complex permissions it can lead to many branching possibilities. If these are all tested in the controller layer then it can lead to slow and bloated tests. 
+Instead I recommend keeping controller authorization tests light and testing the authorization functionality more thoroughly in the Ability model through unit tests as shown at the top.
 
 ## Additional Docs
 
