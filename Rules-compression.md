@@ -4,18 +4,6 @@ An exhaustive list of rules that can be applied to compress and reduce rules at 
 
 A rule without conditions is defined as `catch_all`.
 
-### A catch_all can rule, eliminates all subsequent adjacent can rules
-
-```ruby
-can :read, Book
-can :read, Book, user_id: user.id
-can :read, Book, public: true
-```
-becomes
-```ruby
-can :read, Book
-```
-
 ### A catch_all cannot rule, eliminates all previous adjacent cannot rules
 
 ```ruby
@@ -27,16 +15,19 @@ becomes
 cannot :read, Book
 ```
 
-### A catch_all can rule, eliminates all previous rules
+### A catch_all can rule, eliminates all previous rules and all subsequent can rules
 
 ```ruby
 can :read, Book, author_id: user.id
 cannot :read, Book, private: true
 can :read, Book
+can :read, Book, id: 1
+cannot :read, Book, private: true
 ```
 becomes
 ```ruby
 can :read, Book
+cannot :read, Book, private: true
 ```
 
 ### If a catch_all cannot rule is first, it can be removed
