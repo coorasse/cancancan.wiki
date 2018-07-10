@@ -27,10 +27,11 @@ becomes
 cannot :read, Book
 ```
 
-### A catch_all can rule, eliminates all previous adjacent cannot rules
+### A catch_all can rule, eliminates all previous rules
 
 ```ruby
-cannot :read, Book, user_id: user.id
+can :read, Book, author_id: user.id
+cannot :read, Book, private: true
 can :read, Book
 ```
 becomes
@@ -47,18 +48,6 @@ can :read, Book, author_id: user.id
 becomes
 ```ruby
 can :read, Book, author_id: user.id
-```
-
-### If a catch_all can rule is last, all previous rules can be removed
-
-```ruby
-can :read, Book, author_id: user.id
-cannot :read, Book, private: true
-can :read, Book
-```
-becomes
-```ruby
-can :read, Book
 ```
 
 ### If all rules are cannot rules, this is equivalent to no rules
