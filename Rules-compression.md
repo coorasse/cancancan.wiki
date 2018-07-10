@@ -1,21 +1,9 @@
 # Rules compressions
 
-An exhaustive list of rules that can be applied to compress and reduce rules at runtime.
-
 A rule without conditions is defined as `catch_all`.
 
-### A catch_all cannot rule, eliminates all previous adjacent cannot rules
 
-```ruby
-cannot :read, Book, user_id: user.id
-cannot :read, Book
-```
-becomes
-```ruby
-cannot :read, Book
-```
-
-### A catch_all can rule, eliminates all previous rules and all subsequent can rules
+### A catch_all rule, eliminates all previous rules and all subsequent rules of the same type
 
 ```ruby
 can :read, Book, author_id: user.id
