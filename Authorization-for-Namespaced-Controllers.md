@@ -1,11 +1,11 @@
-The default operation for CanCan is to authorize based only on user and the object identified in `load_resource`.  So if you have a `WidgetsController` and also an `Admin::WidgetsController`, it looks to me like CanCan will allow the same authorizations for each.  This probably defeats the whole purpose of creating a separate Admin controller in the first place.
+The default operation for CanCanCan is to authorize based on user and the object identified in `load_resource`.  So if you have a `WidgetsController` and also an `Admin::WidgetsController`, you can use some different approaches.
 
 Just like in the example given for [[Accessing Request Data]], you **can** also create differing authorization rules that depend on the controller namespace.  
 
 In this case, just override the `current_ability` method in `ApplicationController` to include the controller namespace, and create an `Ability` class that knows what to do with it.
 
 ``` ruby
-class ApplicationController < ActionController::Base
+class Admin::WidgetsController < ActionController::Base
   #...
 
   private
@@ -15,7 +15,7 @@ class ApplicationController < ActionController::Base
     controller_name_segments = params[:controller].split('/')
     controller_name_segments.pop
     controller_namespace = controller_name_segments.join('/').camelize
-    Ability.new(current_user, controller_namespace)
+    @current_ability ||= Ability.new(current_user, controller_namespace)
   end
 end
 
@@ -34,28 +34,18 @@ class Ability
 end
 ```
 
-I used the following code on my ApplicationController: 
+Another way to achieve the same is to use a completely different Ability class in this controller:
 
 ``` ruby
-# ...
-private
+class Admin::WidgetsController < ActionController::Base
+  #...
 
-def namespace
-  # 2012.3.13 didn't work on Rails 3.0.7, cancan 1.6.7; looks promising, but needs some figuring out.
-  #cns = @controller.class.to_s.split('::')
-  #cns.size == 2 ? cns.shift.downcase : ""
+  private
 
-    # I am sure there is a slicker way to capture the controller namespace
-    # 2012.3.13 But it works!
-    controller_name_segments = params[:controller].split('/')
-    controller_name_segments.pop
-    controller_namespace = controller_name_segments.join('/').camelize
-end
-
-def current_ability
-  # Ability.new(current_user, namespace)
-  @current_ability ||= Ability.new(current_user, namespace)
+  def current_ability
+    @current_ability ||= AdminAbility.new(current_user)
+  end
 end
 ```
 
-I have not tested it extensively yet.
+and follow the [Best Practice of splitting your Ability file into multiple files](https://github.com/CanCanCommunity/cancancan/wiki/Defining-Abilities%3A-Best-Practices#split-your-abilityrb-file).
