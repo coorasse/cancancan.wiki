@@ -99,3 +99,5 @@ def current_ability
   @current_ability ||= ReadAbility.new(current_user).merge(WriteAbility.new(current_user))
 end
 ```
+
+You canr ead more about splitting the Ability file in [this article](https://medium.com/@coorasse/cancancan-that-scales-d4e526fced3d)
