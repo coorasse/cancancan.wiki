@@ -28,26 +28,22 @@ Here's why:
   By using hashes instead of blocks for all actions, you won't have to worry about translating blocks used for member controller actions (`:create`, `:destroy`, `:update`) to equivalent blocks for collection actions (`:index`, `:show`)—which require hashes anyway!
 
 **3. Hash conditions are OR'd in SQL, giving you maximum flexibilty.**
+  
+  Every time you define an ability with `can`, each `can` chains together with OR in the final SQL query for that model.
 
-  Even though `ActiveRecord` treats chained scopes as SQL `AND`s, CanCanCan treats hash conditions for a given model/action pair as SQL `OR`s.
-
-  So if, in addition to the `is_published` condition above, it allows authors to see their drafts:
+  So if, in addition to the `is_published` condition above, we want to allow authors to see their drafts:
 
   ```ruby
-    can :read, Article, author_id: @user.id, is_published: [false, nil]                      
+    can :read, Article, author_id: @user.id, is_published: false
   ```
 
-  Then an authorization request that fires both would generate this SQL:
+  Then the final SQL would be:
 
   ```sql
   SELECT `articles`.*
   FROM   `articles`
   WHERE  `articles`.`is_published` = 1
-  OR     (
-                `articles`.`author_id` = 97
-         AND    (
-                       `articles`.`is_published` = 0
-                OR     `articles`.`is_published` IS NULL )
+  OR ( `articles`.`author_id` = 97 AND `articles`.`is_published` = 0 )
   ```
 
 **4. For complex object graphs, hash conditions accommodate `joins` easily.**
