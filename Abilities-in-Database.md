@@ -1,6 +1,9 @@
-What if a non-programmer needs to modify the user abilities, or you want to change them without having to re-deploy the application? In that case it may be best to store the permission logic in a separate model, let's call it Permission. It is easy to use the database records when defining abilities.
+What if you or a client, wants to change permissions without having to re-deploy the application? 
+In that case, it may be best to store the permission logic in a database: it is very easy to use the database records when defining abilities.
 
-For example, let's assume that each user `has_many :permissions`, and each permission has "action", "subject_class" and "subject_id" columns. The last of which is optional.
+We will need a model called `Permission`. 
+
+Each user `has_many :permissions`, and each permission has `action`, `subject_class` and `subject_id` columns. The last of which is optional.
 
 ```ruby
 class Ability
@@ -8,7 +11,7 @@ class Ability
 
   def initialize(user)
     can do |action, subject_class, subject|
-      user.permissions.find_all_by_action(aliases_for_action(action)).any? do |permission|
+      user.permissions.where(action: aliases_for_action(action)).any? do |permission|
         permission.subject_class == subject_class.to_s &&
           (subject.nil? || permission.subject_id.nil? || permission.subject_id == subject.id)
       end
@@ -17,7 +20,7 @@ class Ability
 end
 ```
 
-An alternative approach is to define a separate "can" ability for each permission.
+An alternative approach is to define a separate `can` ability for each permission.
 
 ```ruby
 def initialize(user)
@@ -25,18 +28,18 @@ def initialize(user)
     if permission.subject_id.nil?
       can permission.action.to_sym, permission.subject_class.constantize
     else
-      can permission.action.to_sym, permission.subject_class.constantize, :id => permission.subject_id
+      can permission.action.to_sym, permission.subject_class.constantize, id: permission.subject_id
     end
   end
 end
 ```
 
-The actual details will depend largely on your application requirements, but hopefully you can see how it's possible to define permissions in the database and use them with CanCan.
+The actual details will depend largely on your application requirements, but hopefully, you can see how it's possible to define permissions in the database and use them with CanCanCan.
 
 You can mix-and-match this with defining permissions in the code as well. This way you can keep the more complex logic in the code so you don't need to shoe-horn every kind of permission rule into an overly-abstract database.
 
 
-You can also create a Permission model containing all possible permissions in your app. Use that code to create a rake task that fills a Permission table:
+You can also create a `Permission` model containing all possible permissions in your app. Use that code to create a rake task that fills a `Permission` table:
 (The code below is not fully tested)
 
 To use the following code, the permissions table should have such fields :name, :user_id, :subject_class, :subject_id, :action, and :description.You can generate the permission model by the command: `rails g model Permission user_id:integer name:string subject_class:string subject_id:integer action:string description:text`.
@@ -46,7 +49,7 @@ class ApplicationController < ActionController::Base
   ...
   protected
 
-  # Derive the model name from the controller. egs UsersController will return User
+  # Derive the model name from the controller. UsersController will return User
   def self.permission
     return name = controller_name.classify.constantize
   end
