@@ -115,6 +115,33 @@ can :manage, Project, group: { id: user.group_ids }
 
 If you have a complex case which cannot be done through a hash of conditions, see [[Defining Abilities with Blocks]].
 
+## Traverse associations
+
+All associations can be traversed when defining a rule.
+
+```ruby
+class User
+  belongs_to :account
+end
+
+class Account
+  has_one :user  
+  has_many :services
+end
+
+class Service
+  belongs_to :account
+  has_many :parts
+end
+
+class Part 
+  belongs_to :service
+end
+
+# Ability
+can :manage, Part, service: { account: { user: { id: user.id } } }
+```
+
 ## Combining Abilities
 
 It is possible to define multiple abilities for the same resource. Here the user will be able to read projects which are released OR available for preview.
