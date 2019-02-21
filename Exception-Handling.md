@@ -82,3 +82,34 @@ rescue_from CanCan::AccessDenied do |exception|
   end
 end
 ```
+
+## Danger of exposing sensible information
+
+Please read [this thread](https://github.com/CanCanCommunity/cancancan/issues/437) for more information.
+
+In a Rails application, if a record is not found during `load_and_authorize_resource` it raises `ActiveRecord::NotFound` before it checks _authentication_ in the `authorize` step.
+
+This means that secured routes can have their resources discovered without even being signed in:
+
+```
+$ curl -I https://app.example.com/restricted_resource/does-not-exist
+HTTP/1.1 404 Not Found
+
+$ curl -I https://app.example.com/restricted_resource/does-exist-but-not-permitted
+HTTP/1.1 302 Found
+Location: https://app.example.com/sessions/new
+```
+
+A more secure approach is to **always** return a 404 status instead of 302:
+
+```ruby
+class ApplicationController < ActionController::Base
+  rescue_from CanCan::AccessDenied do |exception|
+    respond_to do |format|
+      format.json { render nothing: true, status: :not_found }
+      format.html { redirect_to main_app.root_url, notice: exception.message, status: :not_found }
+      format.js   { render nothing: true, status: :not_found }
+    end
+  end
+end
+```
