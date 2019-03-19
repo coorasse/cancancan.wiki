@@ -11,3 +11,5 @@ From now on, all necessary `includes`, `preload` or `eager_load` need to be expl
 * **Use of distinct.** Uniqueness of the results is guaranteed by using the `distinct` clause in the final query.
 This may cause issues with some existing queries when using clauses like `group by` or `order` on associations.
 Adding a custom `select` may be necessary in these cases.
+
+* **aliases are now merged.** When using the method to merge different Ability files, the aliases are now also merged. This might cause some incompatibility issues.
