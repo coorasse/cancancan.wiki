@@ -37,10 +37,11 @@ FROM users
 WHERE (id = 1) OR (not (self_managed = 't') AND (manager_id = 1))
 ```
 
-It will raise an exception if any requested model's ability definition is defined using just block. As of 1.4, you could define SQL fragment in addition to block (look for examples in [[Defining Abilities with Blocks]]).
+It will raise an exception if any requested model's ability definition is defined using just block. 
+You can define SQL fragment in addition to block (look for more examples in [[Defining Abilities with Blocks]]).
 
 If you are using something other than Active Record you can fetch the conditions hash directly from the current ability.
 
 ```ruby
-current_ability.model_adapter(TargetClass, :target_action).conditions
+current_ability.model_adapter(TargetClass, :read).conditions
 ```
