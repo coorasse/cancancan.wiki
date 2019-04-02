@@ -10,12 +10,12 @@ If the block returns true then the user has that ability, otherwise he will be d
 
 ## Only for Object Attributes
 
-The block is **only** evaluated when an actual instance object is present. It is not evaluated when checking permissions on the class (such as in the index action). This means any conditions which are not dependent on the object attributes should be moved outside of the block.
+The block is **only** evaluated when an actual instance object is present. It is not evaluated when checking permissions on the class (such as in the `index` action). This means any conditions which are not dependent on the object attributes should be moved outside of the block.
 
 ```ruby
 # don't do this
 can :update, Project do |project|
-  user.admin? # this won't always get called
+  user.admin? # this won't be called for Project.accessible_by(current_ability, :update)
 end
 
 # do this
@@ -34,7 +34,6 @@ can? :update, Project # returns true!
 ```
 
 See [[Checking Abilities]] for more information.
-
 
 ## Fetching Records
 
