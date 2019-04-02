@@ -72,7 +72,7 @@ A hash of conditions can be passed to further restrict which records this permis
 can :read, Project, active: true, user_id: user.id
 ```
 
-It is important to only use database columns for these conditions so it can be used for [[Fetching Records]].
+It is important to only use database columns for these conditions so it can be reused for [[Fetching Records]].
 
 You can use nested hashes to define conditions on associations. Here the project can only be read if the category it belongs to is visible.
 
@@ -80,12 +80,13 @@ You can use nested hashes to define conditions on associations. Here the project
 can :read, Project, category: { visible: true }
 ```
 
-The above will issue a query that performs an `INNER JOIN` to query conditions on associated records. If you require the associations to be queried with a `LEFT OUTER JOIN` then you can pass in a scope. The example below will use a scope that returns all Photos that do not belong to a group.
+The above will issue a query that performs an `LEFT JOIN` to query conditions on associated records. 
+The example below will use a scope that returns all Photos that do not belong to a group.
 
 ```ruby 
 class Photo
   has_and_belongs_to_many :groups
-  scope :unowned, includes(:groups).where(groups: { id: nil }).references(:groups)
+  scope :unowned, -> { left_joins(:groups).where(groups: { id: nil }) }
 end
 
 class Group
