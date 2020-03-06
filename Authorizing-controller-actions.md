@@ -65,7 +65,7 @@ class ProductsController < ActionController::Base
 end
 ```
 
-You can specify which actions to affect using the `:except` and `:only` options, just like a `before_filter`.
+You can specify which actions to affect using the `:except` and `:only` options, just like a `before_action`.
 
 ```ruby
 load_and_authorize_resource :only => [:index, :show]
@@ -166,11 +166,11 @@ authorize_resource
 
 ### Override loading
 
-The resource will only be loaded into an instance variable if it hasn't been already. This allows you to easily override how the loading happens in a separate `before_filter`.
+The resource will only be loaded into an instance variable if it hasn't been already. This allows you to easily override how the loading happens in a separate `before_action`.
 
 ```ruby
 class BooksController < ApplicationController
-  before_filter :find_published_book, :only => :show
+  before_action :find_published_book, :only => :show
   load_and_authorize_resource
 
   private
@@ -181,7 +181,7 @@ class BooksController < ApplicationController
 end
 ```
 
-It is important that any custom loading behavior happens **before** the call to `load_and_authorize_resource`. If you have `authorize_resource` in your `ApplicationController` then you need to use `prepend_before_filter` to do the loading in the controller subclasses so it happens before authorization.
+It is important that any custom loading behavior happens **before** the call to `load_and_authorize_resource`. If you have `authorize_resource` in your `ApplicationController` then you need to use `prepend_before_action` to do the loading in the controller subclasses so it happens before authorization.
 
 ## authorize_resource
 
