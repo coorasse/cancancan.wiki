@@ -36,7 +36,7 @@
 * [[Rails Admin|https://github.com/sferik/rails_admin/wiki/CanCanCan]]
 * [[Devise]]
 * [[Accessing Request Data]]
-* [[Abilities in Database]]
+* [Abilities in Database](https://github.com/CanCanCommunity/cancancan/blob/develop/docs/Abilities-in-Database.md)
 * [[Ability for Other Users]]
 * [[Other Authorization Solutions]]
 
