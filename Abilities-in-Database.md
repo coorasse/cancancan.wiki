@@ -1,1 +1,1 @@
-Moved to [https://github.com/CanCanCommunity/cancancan/blob/develop/docs/Abilities-in-Database.md)
+Moved to https://github.com/CanCanCommunity/cancancan/blob/develop/docs/Abilities-in-Database.md
