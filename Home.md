@@ -13,7 +13,7 @@
 
 * [[Testing Abilities]]
 * [[Debugging Abilities]]
-* [[Ability Precedence]]
+* [Ability Precedence](https://github.com/CanCanCommunity/cancancan/blob/develop/docs/Ability-Precedence.md)
 * [[Fetching Records]]
 * [[Action Aliases]]
 * [[Custom Actions]]
