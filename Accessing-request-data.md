@@ -1,1 +1,0 @@
-Moved to https://github.com/CanCanCommunity/cancancan/blob/develop/docs/Accessing-request-data.md
